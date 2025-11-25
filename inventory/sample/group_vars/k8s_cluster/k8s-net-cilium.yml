@@ -252,19 +252,35 @@ cilium_l2announcements: false
 # -- Enable BGP Control Plane
 # cilium_enable_bgp_control_plane: false
 
-# -- Configure Loadbalancer IP Pools
+# -- Configure Loadbalancer IP Pools (API v2) 
+# https://docs.cilium.io/en/stable/network/lb-ipam/#lb-ipam-pools
 # cilium_loadbalancer_ip_pools:
 #   - name: "blue-pool"
-#     cidrs:
-#       - "10.0.10.0/24"
-#     ranges:
-#       - start: "20.0.20.100"
-#         stop: "20.0.20.200"
-#       - start: "1.2.3.4"
+#     ## Optional: Labels for resource identification and selection
+#     ## labels:
+#     ##   environment: production
+#     ##   pool-type: external
+#     spec:
+#       blocks:
+#         - cidr: "10.0.10.0/24"
+#         - start: "20.0.20.100"
+#           stop: "20.0.20.200"
+#       serviceSelector:
+#         matchLabels:
+#           loadbalancer: external
 
 # -- Configure BGP Instances (New bgpv2 API v1.16+)
+# https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-troubleshooting/#ciliumbgpclusterconfig
 # cilium_bgp_cluster_configs:
 #   - name: "cilium-bgp"
+#     ## Optional: Labels for resource identification and selection
+#     ## labels:
+#     ##   environment: production
+#     ##   bgp-type: core
+#     ## Optional: Annotations for additional metadata
+#     ## annotations:
+#     ##   description: "BGP cluster configuration for core routing"
+#     ##   version: "v2"
 #     spec:
 #       bgpInstances:
 #       - name: "instance-64512"
@@ -280,8 +296,17 @@ cilium_l2announcements: false
 #           - {key: somekey, operator: NotIn, values: ['never-used-value']}
 
 # -- Configure BGP Peers (New bgpv2 API v1.16+)
+# https://docs.cilium.io/en/stable/network/bgp-control-plane/#bgp-peer-config
 # cilium_bgp_peer_configs:
 #   - name: cilium-peer
+#     ## Optional: Labels for resource identification and selection
+#     ## labels:
+#     ##   environment: production
+#     ##   peer-type: external
+#     ## Optional: Annotations for additional metadata
+#     ## annotations:
+#     ##   description: "BGP peer configuration for external routers"
+#     ##   managed-by: kubespray
 #     spec:
 #       # authSecretRef: bgp-auth-secret
 #       gracefulRestart:
@@ -300,10 +325,12 @@ cilium_l2announcements: false
 #               advertise: "bgp"
 
 # -- Configure BGP Advertisements (New bgpv2 API v1.16+)
+# https://docs.cilium.io/en/stable/network/bgp-control-plane/#bgp-advertisement
 # cilium_bgp_advertisements:
 #   - name: bgp-advertisements
-#     labels:
-#       advertise: bgp
+#     ## Optional: Labels for resource identification and selection
+#     ## labels:
+#     ##   advertise: bgp
 #     spec:
 #       advertisements:
 #         # - advertisementType: "PodCIDR"
@@ -321,6 +348,7 @@ cilium_l2announcements: false
 #                 - {key: somekey, operator: NotIn, values: ['never-used-value']}
 
 # -- Configure BGP Node Config Overrides (New bgpv2 API v1.16+)
+# https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-troubleshooting/#ciliumbgpnodeconfigoverride
 # cilium_bgp_node_config_overrides:
 #   - name: bgp-node-config-override
 #     spec:

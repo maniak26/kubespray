@@ -1,5 +1,5 @@
 ---
-cilium_min_version_required: "1.15"
+cilium_min_version_required: "1.16"
 
 # remove migrate after 2.29 released
 cilium_remove_old_resources: false
@@ -49,7 +49,8 @@ cilium_tunnel_mode: vxlan
 # LoadBalancer Mode (snat/dsr/hybrid) Ref: https://docs.cilium.io/en/stable/network/kubernetes/kubeproxy-free/#dsr-mode
 cilium_loadbalancer_mode: snat
 
-# -- Configure Loadbalancer IP Pools
+# -- Configure Loadbalancer IP Pools (API v2)
+# Documentation: https://docs.cilium.io/en/stable/network/lb-ipam/#lb-ipam-pools
 cilium_loadbalancer_ip_pools: []
 
 # Optional features
@@ -314,18 +315,23 @@ cilium_enable_bgp_control_plane: false
 
 
 # -- Configure BGP Instances (New bgpv2 API v1.16+)
+# Documentation: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-v2/
 cilium_bgp_cluster_configs: []
 
 # -- Configure BGP Peers (New bgpv2 API v1.16+)
+# Documentation: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-v2/
 cilium_bgp_peer_configs: []
 
 # -- Configure BGP Advertisements (New bgpv2 API v1.16+)
+# Documentation: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-v2/
 cilium_bgp_advertisements: []
 
 # -- Configure BGP Node Config Overrides (New bgpv2 API v1.16+)
+# Documentation: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-v2/
 cilium_bgp_node_config_overrides: []
 
 # -- Configure BGP Peers (Legacy < v1.16)
+# Documentation: https://docs.cilium.io/en/stable/network/bgp-control-plane/#legacy-bgp-configuration
 cilium_bgp_peering_policies: []
 
 # -- Whether to enable CNP status updates.

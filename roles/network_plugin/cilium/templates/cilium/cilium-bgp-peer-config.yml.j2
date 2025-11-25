@@ -1,9 +1,17 @@
+{# CiliumBGPPeerConfig - BGPv2 API (Cilium 1.16+) #}
+{# Documentation: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-v2/ #}
 {% for cilium_bgp_peer_config in cilium_bgp_peer_configs %}
 ---
-apiVersion: "cilium.io/v2alpha1"
+apiVersion: "cilium.io/v2"
 kind: CiliumBGPPeerConfig
 metadata:
   name: "{{ cilium_bgp_peer_config.name }}"
+{% if cilium_bgp_peer_config.labels is defined and cilium_bgp_peer_config.labels %}
+  labels: {{ cilium_bgp_peer_config.labels | to_yaml }}
+{% endif %}
+{% if cilium_bgp_peer_config.annotations is defined and cilium_bgp_peer_config.annotations %}
+  annotations: {{ cilium_bgp_peer_config.annotations | to_yaml }}
+{% endif %}
 spec:
   {{ cilium_bgp_peer_config.spec | to_yaml | indent(2) }}
 {% endfor %}

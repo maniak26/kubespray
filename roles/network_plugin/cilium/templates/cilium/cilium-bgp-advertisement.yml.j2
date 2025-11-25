@@ -1,11 +1,16 @@
+{# CiliumBGPAdvertisement - BGPv2 API (Cilium 1.16+) #}
+{# Documentation: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-v2/ #}
 {% for cilium_bgp_advertisement in cilium_bgp_advertisements %}
 ---
-apiVersion: "cilium.io/v2alpha1"
+apiVersion: "cilium.io/v2"
 kind: CiliumBGPAdvertisement
 metadata:
   name: "{{ cilium_bgp_advertisement.name }}"
-{% if cilium_bgp_advertisement.labels %}
+{% if cilium_bgp_advertisement.labels is defined and cilium_bgp_advertisement.labels %}
   labels: {{ cilium_bgp_advertisement.labels | to_yaml }}
+{% endif %}
+{% if cilium_bgp_advertisement.annotations is defined and cilium_bgp_advertisement.annotations %}
+  annotations: {{ cilium_bgp_advertisement.annotations | to_yaml }}
 {% endif %}
 spec:
   {{ cilium_bgp_advertisement.spec | to_yaml | indent(4) }}

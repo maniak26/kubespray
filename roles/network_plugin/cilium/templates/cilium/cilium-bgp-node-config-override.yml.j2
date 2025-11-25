@@ -1,9 +1,17 @@
+{# CiliumBGPNodeConfigOverride - BGPv2 API (Cilium 1.16+) #}
+{# Documentation: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-v2/ #}
 {% for cilium_bgp_node_config_override in cilium_bgp_node_config_overrides %}
 ---
-apiVersion: "cilium.io/v2alpha1"
+apiVersion: "cilium.io/v2"
 kind: CiliumBGPNodeConfigOverride
 metadata:
   name: "{{ cilium_bgp_node_config_override.name }}"
+{% if cilium_bgp_node_config_override.labels is defined and cilium_bgp_node_config_override.labels %}
+  labels: {{ cilium_bgp_node_config_override.labels | to_yaml }}
+{% endif %}
+{% if cilium_bgp_node_config_override.annotations is defined and cilium_bgp_node_config_override.annotations %}
+  annotations: {{ cilium_bgp_node_config_override.annotations | to_yaml }}
+{% endif %}
 spec:
   {{ cilium_bgp_node_config_override.spec | to_yaml | indent(2) }}
 {% endfor %}
